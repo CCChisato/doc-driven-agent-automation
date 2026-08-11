@@ -22,6 +22,8 @@
 
 三天的约束没有让系统沦为「一次性脚本」：它可继续迭代、可重构、可交接，
 是**文档 + 领域分界的快速迭代方式**下长出来的产物，而不是「AI Slop」。
+<img width="785" height="675" alt="image" src="https://github.com/user-attachments/assets/23ffce25-1770-4b07-bc0c-f10da3a03691" />
+<img width="870" height="668" alt="image" src="https://github.com/user-attachments/assets/b051656d-b7b1-4c35-ad2a-bc847d139677" />
 
 ---
 
