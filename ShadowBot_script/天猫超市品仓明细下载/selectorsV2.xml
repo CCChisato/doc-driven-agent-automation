@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<repository xmlns:x="rpa://selector/core" xmlns:regex="rpa://selector/operator/regex" xmlns:wildcard="rpa://selector/operator/wildcard" xmlns:contains="rpa://selector/operator/contains" xmlns:notContains="rpa://selector/operator/notContains" xmlns:startsWith="rpa://selector/operator/startsWith" xmlns:notStartsWith="rpa://selector/operator/notStartsWith" xmlns:endsWith="rpa://selector/operator/endsWith" xmlns:notEndsWith="rpa://selector/operator/notEndsWith" xmlns:notEquals="rpa://selector/operator/notEquals" xmlns:greaterThan="rpa://selector/operator/greaterThan" xmlns:greaterThanOrEqual="rpa://selector/operator/greaterThanOrEqual" xmlns:lessThan="rpa://selector/operator/lessThan" xmlns:lessThanOrEqual="rpa://selector/operator/lessThanOrEqual">
+  <group id="45bc2888-0105-49cb-9dbd-fba0d4fd5f64" name="天猫超市品仓明细" type="Web" processName="chrome" icon="" criteria="https://web.txcs.tmall.com" selectorOringin="Inspect">
+    <selector id="f0d5e75f-1ad9-4566-b67d-1d17dcc4d1e0" name="登录账号" type="simple" framework="chrome" selectorOringin="Inspect" processName="chrome" productName="Google Chrome" winTitle="天猫超市" version="2">
+      <web x:name="input" id="fm-login-id" name="fm-login-id">
+        <optional id="fm-login-id" name="fm-login-id" index-of-type="0" index="0" />
+      </web>
+      <semantic status="disabled" rectangle="[0,0,0,0]" desc="" />
+    </selector>
+    <selector id="b23562f3-7799-4339-97db-9525c7b84607" name="登录密码" type="simple" framework="chrome" selectorOringin="Inspect" processName="chrome" productName="Google Chrome" winTitle="天猫超市" version="2">
+      <web x:name="input" id="fm-login-password" name="fm-login-password">
+        <optional id="fm-login-password" name="fm-login-password" index-of-type="0" index="0" />
+      </web>
+      <semantic status="disabled" rectangle="[0,0,0,0]" desc="" />
+    </selector>
+    <selector id="590daca1-2059-4684-9f86-10f09fc773fa" name="登录" type="simple" framework="chrome" selectorOringin="Inspect" processName="chrome" productName="Google Chrome" winTitle="天猫超市" version="2">
+      <web x:name="button" contains:class="fm-submit" innerText="登录">
+        <optional contains:class="fm-submit" innerText="登录" index-of-type="0" index="0" />
+      </web>
+      <semantic status="disabled" rectangle="[0,0,0,0]" desc="" />
+    </selector>
+    <selector id="980b733e-ec19-4705-8efd-817291842878" name="进入商家" type="simple" framework="chrome" selectorOringin="Inspect" processName="chrome" productName="Google Chrome" winTitle="天猫超市" version="2">
+      <web x:name="button" contains:class="login-button" innerText="进入商家">
+        <optional contains:class="login-button" innerText="进入商家" index-of-type="0" index="0" />
+      </web>
+      <semantic status="disabled" rectangle="[0,0,0,0]" desc="" />
+    </selector>
+    <selector id="0295517f-92fc-4a11-bc1f-996590fbf303" name="关闭登录弹窗" type="simple" framework="chrome" selectorOringin="Inspect" processName="chrome" productName="Google Chrome" winTitle="天猫超市" version="2">
+      <web x:name="i" contains:class="next-dialog-close-icon">
+        <optional contains:class="next-dialog-close-icon" index-of-type="0" index="0" />
+      </web>
+      <semantic status="disabled" rectangle="[0,0,0,0]" desc="" />
+    </selector>
+    <selector id="0be6cc83-4828-4260-821a-195a19202c9d" name="明细查询" type="simple" framework="chrome" selectorOringin="Inspect" processName="chrome" productName="Google Chrome" winTitle="天猫超市" version="2">
+      <web x:name="div" contains:class="next-tabs-tab-inner" innerText="明细查询">
+        <optional contains:class="next-tabs-tab-inner" innerText="明细查询" index-of-type="0" index="0" />
+      </web>
+      <semantic status="disabled" rectangle="[0,0,0,0]" desc="" />
+    </selector>
+    <selector id="915404f7-fd92-436e-9623-fc5c6d8af804" name="品仓明细" type="simple" framework="chrome" selectorOringin="Inspect" processName="chrome" productName="Google Chrome" winTitle="天猫超市" version="2">
+      <web x:name="span" contains:class="tab-item-title" data-id="TabItem_ikJq1Q4VJq" innerText="品仓明细">
+        <optional contains:class="tab-item-title" data-id="TabItem_ikJq1Q4VJq" innerText="品仓明细" index-of-type="0" index="0" />
+      </web>
+      <semantic status="disabled" rectangle="[0,0,0,0]" desc="" />
+    </selector>
+    <selector id="fc1102da-6ab3-475f-b41a-06e375712b57" name="下载工具栏" type="simple" framework="chrome" selectorOringin="Inspect" processName="chrome" productName="Google Chrome" winTitle="天猫超市" version="2">
+      <web x:name="div" contains:class="toolbar-func-download" data-tip="下载">
+        <optional contains:class="toolbar-func-download" data-tip="下载" index-of-type="0" index="0" />
+      </web>
+      <semantic status="disabled" rectangle="[0,0,0,0]" desc="" />
+    </selector>
+    <selector id="55127867-7744-407a-b980-bcc0c339d523" name="最新品仓明细下载" type="simple" framework="chrome" selectorOringin="Inspect" processName="chrome" productName="Google Chrome" winTitle="天猫超市" version="2">
+      <web x:name="ul" contains:class="river-notification-center_list_uicontainer">
+        <optional contains:class="river-notification-center_list_uicontainer" index-of-type="0" index="0" />
+      </web>
+      <web x:name="li" contains:class="file-item-container">
+        <optional contains:class="file-item-container" index-of-type="0" index="0" />
+      </web>
+      <web x:name="a" contains:class="next-btn" innerText="下载">
+        <optional contains:class="next-btn" innerText="下载" index-of-type="0" index="0" />
+      </web>
+      <semantic status="disabled" rectangle="[0,0,0,0]" desc="" />
+    </selector>
+  </group>
+</repository>

@@ -1,0 +1,509 @@
+{
+  "name": "main",
+  "memo": "京东商智供应链报表自动下载（参考流程）",
+  "kind": "visual",
+  "blocks": [
+    {
+      "id": "01b9b787-e226-42f3-a4ae-a32d765f4754",
+      "name": "web.create",
+      "isEnabled": true,
+      "comment": "在%web_type%中新建标签页%value%，将网页对象保存到%browser%，网页加载超时后终止流程",
+      "inputs": {
+        "web_type": {
+          "value": "10:chrome",
+          "display": "Google Chrome"
+        },
+        "value": {
+          "value": "10:https://ppzh.jd.com/scbrandweb/brand/view/supplyReport/supplyChainPro.html"
+        },
+        "silent_running": {
+          "value": "13:False"
+        },
+        "wait_load_completed": {
+          "value": "13:True"
+        },
+        "load_timeout": {
+          "value": "10:30"
+        },
+        "stop_load_if_load_timeout": {
+          "value": "10:handleExcept",
+          "display": "执行\"错误处理\""
+        },
+        "chrome_file_name": {
+          "value": null
+        },
+        "edge_file_name": {
+          "value": null
+        },
+        "ie_file_name": {
+          "value": null
+        },
+        "bro360_file_name": {
+          "value": null
+        },
+        "firefox_file_name": {
+          "value": null
+        },
+        "arguments": {
+          "value": null
+        }
+      },
+      "outputs": {
+        "browser": {
+          "name": "商智页面",
+          "variableLabel": "供应链报表页",
+          "isEnable": true
+        }
+      }
+    },
+    {
+      "id": "d22dd5fb-fbbf-4ed3-9bf3-42861909f8ef",
+      "name": "web.element.click",
+      "isEnabled": true,
+      "inputs": {
+        "browser": {
+          "value": "11:商智页面",
+          "display": "商智页面"
+        },
+        "element": {
+          "value": "10:下载数据",
+          "display": "下载数据"
+        },
+        "simulate": {
+          "value": "13:True"
+        },
+        "move_mouse": {
+          "value": "13:False"
+        },
+        "clicks": {
+          "value": "10:click",
+          "display": "单击"
+        },
+        "button": {
+          "value": "10:left",
+          "display": "鼠标左键"
+        },
+        "keys": {
+          "value": "10:null",
+          "display": "无"
+        },
+        "delay_after": {
+          "value": "10:1"
+        },
+        "anchor_type": {
+          "value": "10:center",
+          "display": "中心点"
+        },
+        "sudoku_part": {
+          "value": "10:MiddleCenter"
+        },
+        "offset_x": {
+          "value": "10:0"
+        },
+        "offset_y": {
+          "value": "10:0"
+        },
+        "timeout": {
+          "value": "10:20"
+        }
+      },
+      "outputs": {}
+    },
+    {
+      "id": "509866a0-9d31-4c72-8726-50a86539bafa",
+      "name": "web.element.wait",
+      "isEnabled": true,
+      "inputs": {
+        "browser": {
+          "value": "11:商智页面",
+          "display": "商智页面"
+        },
+        "element": {
+          "value": "10:默认横版",
+          "display": "默认横版"
+        },
+        "state": {
+          "value": "10:appear",
+          "display": "等待元素出现"
+        },
+        "iswait": {
+          "value": "13:True"
+        },
+        "timeout": {
+          "value": "10:10"
+        }
+      },
+      "outputs": {
+        "wait_result": {
+          "name": "等默认横版结果",
+          "variableLabel": "等待默认横版结果",
+          "isEnable": true
+        }
+      }
+    },
+    {
+      "id": "a8ebd264-b825-4ee8-bb68-6385de748118",
+      "name": "web.element.click",
+      "isEnabled": true,
+      "inputs": {
+        "browser": {
+          "value": "11:商智页面",
+          "display": "商智页面"
+        },
+        "element": {
+          "value": "10:默认横版",
+          "display": "默认横版"
+        },
+        "simulate": {
+          "value": "13:True"
+        },
+        "move_mouse": {
+          "value": "13:False"
+        },
+        "clicks": {
+          "value": "10:click",
+          "display": "单击"
+        },
+        "button": {
+          "value": "10:left",
+          "display": "鼠标左键"
+        },
+        "keys": {
+          "value": "10:null",
+          "display": "无"
+        },
+        "delay_after": {
+          "value": "10:1"
+        },
+        "anchor_type": {
+          "value": "10:center",
+          "display": "中心点"
+        },
+        "sudoku_part": {
+          "value": "10:MiddleCenter"
+        },
+        "offset_x": {
+          "value": "10:0"
+        },
+        "offset_y": {
+          "value": "10:0"
+        },
+        "timeout": {
+          "value": "10:20"
+        }
+      },
+      "outputs": {}
+    },
+    {
+      "id": "7cf68d60-57ec-420e-87dc-dc3a4f6aa23b",
+      "name": "programing.sleep",
+      "isEnabled": true,
+      "inputs": {
+        "random_number": {
+          "value": "13:False"
+        },
+        "seconds": {
+          "value": "10:3"
+        },
+        "start_number": {
+          "value": "10:1"
+        },
+        "stop_number": {
+          "value": "10:5"
+        }
+      },
+      "outputs": {}
+    },
+    {
+      "id": "f42b9088-5b6e-423b-b5d3-a1566d1dc392",
+      "name": "web.create",
+      "isEnabled": true,
+      "comment": "在%web_type%中新建标签页%value%，将网页对象保存到%browser%，网页加载超时后终止流程",
+      "inputs": {
+        "web_type": {
+          "value": "10:chrome",
+          "display": "Google Chrome"
+        },
+        "value": {
+          "value": "10:https://ppzh.jd.com/brand/reportCenter/myReport.html"
+        },
+        "silent_running": {
+          "value": "13:False"
+        },
+        "wait_load_completed": {
+          "value": "13:True"
+        },
+        "load_timeout": {
+          "value": "10:30"
+        },
+        "stop_load_if_load_timeout": {
+          "value": "10:handleExcept",
+          "display": "执行\"错误处理\""
+        },
+        "chrome_file_name": {
+          "value": null
+        },
+        "edge_file_name": {
+          "value": null
+        },
+        "ie_file_name": {
+          "value": null
+        },
+        "bro360_file_name": {
+          "value": null
+        },
+        "firefox_file_name": {
+          "value": null
+        },
+        "arguments": {
+          "value": null
+        }
+      },
+      "outputs": {
+        "browser": {
+          "name": "报表页面",
+          "variableLabel": "我的报表页",
+          "isEnable": true
+        }
+      }
+    },
+    {
+      "id": "0a549fe3-0ac6-4c67-af73-6b040d2aeb8c",
+      "name": "web.element.wait",
+      "isEnabled": true,
+      "inputs": {
+        "browser": {
+          "value": "11:报表页面",
+          "display": "报表页面"
+        },
+        "element": {
+          "value": "10:报表列表",
+          "display": "报表列表"
+        },
+        "state": {
+          "value": "10:appear",
+          "display": "等待元素出现"
+        },
+        "iswait": {
+          "value": "13:True"
+        },
+        "timeout": {
+          "value": "10:15"
+        }
+      },
+      "outputs": {
+        "wait_result": {
+          "name": "等列表结果",
+          "variableLabel": "等待列表结果",
+          "isEnable": true
+        }
+      }
+    },
+    {
+      "id": "d4b304a4-4188-4856-9901-9f9cda68109c",
+      "name": "workflow.forin_expr",
+      "isEnabled": true,
+      "foldState": "UnFold",
+      "inputs": {
+        "list": {
+          "value": "13:range(1, 121)"
+        }
+      },
+      "outputs": {
+        "loop_item1": {
+          "name": "i",
+          "variableLabel": "循环计数",
+          "isEnable": true
+        }
+      }
+    },
+    {
+      "id": "78b24c62-0ab6-41c2-b77d-0014325dddad",
+      "name": "web.element.get_details",
+      "isEnabled": true,
+      "inputs": {
+        "browser": {
+          "value": "11:报表页面",
+          "display": "报表页面"
+        },
+        "element": {
+          "value": "10:第一行状态",
+          "display": "第一行状态"
+        },
+        "operation": {
+          "value": "10:text",
+          "display": "获取元素文本内容"
+        },
+        "absolute_url": {
+          "value": "13:False"
+        },
+        "attribute_name": {
+          "value": null
+        },
+        "relative_to": {
+          "value": "10:screen",
+          "display": "屏幕左上角"
+        },
+        "to96dpi": {
+          "value": "13:True"
+        },
+        "timeout": {
+          "value": "10:10"
+        }
+      },
+      "outputs": {
+        "element_attribute": {
+          "name": "status_text",
+          "variableLabel": "第一行状态文本",
+          "isEnable": true,
+          "type": "str"
+        }
+      }
+    },
+    {
+      "id": "cfa4b3b9-a64d-4195-996d-ceb65873814d",
+      "name": "workflow.if",
+      "isEnabled": true,
+      "comment": "如果%operand1%%operator%，则执行以下操作",
+      "foldState": "UnFold",
+      "inputs": {
+        "operand1": {
+          "value": "11:status_text",
+          "display": "第一行状态文本"
+        },
+        "operator": {
+          "value": "10:not equals",
+          "display": "不等于"
+        },
+        "operand2": {
+          "value": "10:已生成"
+        },
+        "operator_options": {
+          "value": "10:{}"
+        }
+      },
+      "outputs": {}
+    },
+    {
+      "id": "03aacb76-5475-4235-885f-6a68ae99bce1",
+      "name": "programing.sleep",
+      "isEnabled": true,
+      "inputs": {
+        "random_number": {
+          "value": "13:False"
+        },
+        "seconds": {
+          "value": "10:5"
+        },
+        "start_number": {
+          "value": "10:1"
+        },
+        "stop_number": {
+          "value": "10:5"
+        }
+      },
+      "outputs": {}
+    },
+    {
+      "id": "07974051-6b70-4bc4-9fd7-100597b98f26",
+      "name": "workflow.endif",
+      "isEnabled": true,
+      "inputs": {},
+      "outputs": {}
+    },
+    {
+      "id": "cb1c4d4c-e755-460c-b278-cc1079f5792b",
+      "name": "workflow.endloop",
+      "isEnabled": true,
+      "inputs": {},
+      "outputs": {}
+    },
+    {
+      "id": "a75d3f96-20fc-4784-a7d6-21621d6305c2",
+      "name": "web.element.download",
+      "isEnabled": true,
+      "comment": "在网页%browser%中点击%download_button%下载，保存到路径%file_folder%下的%file_name%，最多等待%wait_complete_timeout%秒直到下载完成，将文件路径保存到%download_file_name%",
+      "inputs": {
+        "browser": {
+          "value": "11:报表页面",
+          "display": "报表页面"
+        },
+        "scene": {
+          "value": "10:Button",
+          "display": "点击下载按钮"
+        },
+        "download_button": {
+          "value": "10:第一行下载",
+          "display": "第一行下载"
+        },
+        "download_url": {
+          "value": null
+        },
+        "file_folder": {
+          "value": "10:D:\\双店电商数据\\影刀下载"
+        },
+        "use_custom_filename": {
+          "value": "13:False"
+        },
+        "file_name": {
+          "value": null
+        },
+        "save_behavior": {
+          "value": "10:auto_rename",
+          "display": "自动重命名"
+        },
+        "wait_complete": {
+          "value": "13:True"
+        },
+        "wait_complete_timeout": {
+          "value": "10:180"
+        },
+        "simulate": {
+          "value": "13:False"
+        },
+        "clipboard_input": {
+          "value": "13:False"
+        },
+        "input_type": {
+          "value": "10:automatic",
+          "display": "自动化接口输入"
+        },
+        "wait_dialog_appear_timeout": {
+          "value": "10:20"
+        },
+        "force_ime_ENG": {
+          "value": "13:False"
+        },
+        "send_key_delay": {
+          "value": "10:50"
+        },
+        "focus_timeout": {
+          "value": "10:1000"
+        }
+      },
+      "outputs": {
+        "download_file_name": {
+          "name": "下载文件路径",
+          "variableLabel": "下载文件路径",
+          "isEnable": true
+        }
+      }
+    },
+    {
+      "id": "5c41e4b8-e79f-422e-8a7b-5890be256f93",
+      "name": "programing.log",
+      "isEnabled": true,
+      "inputs": {
+        "type": {
+          "value": "10:info",
+          "display": "信息"
+        },
+        "text": {
+          "value": "10:京东商智供应链报表下载完成"
+        }
+      },
+      "outputs": {}
+    }
+  ],
+  "parameters": []
+}

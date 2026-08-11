@@ -1,0 +1,1009 @@
+{
+  "name": "main",
+  "memo": "天猫超市品仓明细下载：人工在场的影刀 Chrome 扩展流程。",
+  "kind": "visual",
+  "blocks": [
+    {
+      "id": "16166ff4-f4e7-485f-827a-3e59f1d51fc9",
+      "name": "web.create",
+      "isEnabled": true,
+      "inputs": {
+        "web_type": {
+          "value": "10:chrome",
+          "display": "Google Chrome"
+        },
+        "value": {
+          "value": "10:https://web.txcs.tmall.com/?frameUrl=https%3A%2F%2Fweb.txcs.tmall.com%2Fpages%2Fchaoshi%2Fai_tj_item_v2#745317.745437.745532#745317.745437.745532"
+        },
+        "silent_running": {
+          "value": "13:False"
+        },
+        "wait_load_completed": {
+          "value": "13:True"
+        },
+        "load_timeout": {
+          "value": "10:120"
+        },
+        "stop_load_if_load_timeout": {
+          "value": "10:handleExcept",
+          "display": "执行\"错误处理\""
+        },
+        "chrome_file_name": {
+          "value": null
+        },
+        "edge_file_name": {
+          "value": null
+        },
+        "ie_file_name": {
+          "value": null
+        },
+        "bro360_file_name": {
+          "value": null
+        },
+        "firefox_file_name": {
+          "value": null
+        },
+        "arguments": {
+          "value": null
+        }
+      },
+      "outputs": {
+        "browser": {
+          "name": "天猫页面",
+          "variableLabel": "已接管的天猫页面",
+          "isEnable": true
+        }
+      },
+      "comment": "通过影刀 Chrome 扩展打开/接管天猫页面，不复制浏览器档案。"
+    },
+    {
+      "id": "bdbb0e3e-125f-480e-a807-8ed31394533b",
+      "name": "programing.sleep",
+      "isEnabled": true,
+      "inputs": {
+        "random_number": {
+          "value": "13:False"
+        },
+        "seconds": {
+          "value": "10:10"
+        },
+        "start_number": {
+          "value": "10:1"
+        },
+        "stop_number": {
+          "value": "10:5"
+        }
+      },
+      "outputs": {},
+      "comment": "页面打开后先等待十秒，避免把首屏加载误判为未登录。"
+    },
+    {
+      "id": "055ab409-2d99-43d9-ae8c-65ae1b049831",
+      "name": "workflow.forin_expr",
+      "isEnabled": true,
+      "inputs": {
+        "list": {
+          "value": "13:range(1, 31)"
+        }
+      },
+      "outputs": {
+        "loop_item1": {
+          "name": "页面加载轮次",
+          "variableLabel": "页面加载轮次",
+          "isEnable": true
+        }
+      },
+      "comment": "每十秒检查一次：登录页或明细查询出现即停止轮询。",
+      "foldState": "UnFold"
+    },
+    {
+      "id": "e53973d7-adf9-4a44-af60-07a0b8e2663a",
+      "name": "web.element.wait",
+      "isEnabled": true,
+      "inputs": {
+        "browser": {
+          "value": "11:天猫页面",
+          "display": "天猫页面"
+        },
+        "element": {
+          "value": "10:登录账号",
+          "display": "登录账号"
+        },
+        "state": {
+          "value": "10:appear",
+          "display": "等待元素出现"
+        },
+        "iswait": {
+          "value": "13:False"
+        },
+        "timeout": {
+          "value": "10:1"
+        }
+      },
+      "outputs": {
+        "wait_result": {
+          "name": "是否需要登录",
+          "variableLabel": "检测登录账号输入框。",
+          "isEnable": true
+        }
+      },
+      "comment": "检测登录账号输入框。"
+    },
+    {
+      "id": "1009466f-a11a-4435-9c36-3c0b9af5575d",
+      "name": "workflow.if",
+      "isEnabled": true,
+      "inputs": {
+        "operand1": {
+          "value": "11:是否需要登录",
+          "display": "是否需要登录"
+        },
+        "operator": {
+          "value": "10:is true",
+          "display": "等于True"
+        },
+        "operand2": {
+          "value": "10:"
+        },
+        "operator_options": {
+          "value": "10:{}"
+        }
+      },
+      "outputs": {},
+      "comment": "仅在登录账号输入框出现时填写示例账号和密码。",
+      "foldState": "UnFold"
+    },
+    {
+      "id": "45a2a31a-9fb9-4859-9f0a-22516e196391",
+      "name": "web.element.input",
+      "isEnabled": true,
+      "inputs": {
+        "browser": {
+          "value": "11:天猫页面",
+          "display": "天猫页面"
+        },
+        "element": {
+          "value": "10:登录账号",
+          "display": "登录账号"
+        },
+        "text": {
+          "value": "10:account_example"
+        },
+        "simulate": {
+          "value": "13:True"
+        },
+        "move_mouse": {
+          "value": "13:False"
+        },
+        "click_before_input": {
+          "value": "13:True"
+        },
+        "clear_before_input": {
+          "value": "13:True"
+        },
+        "input_type": {
+          "value": "10:automatic",
+          "display": "自动化接口输入"
+        },
+        "clipboard_input": {
+          "value": "13:False"
+        },
+        "force_ime_ENG": {
+          "value": "13:False"
+        },
+        "send_key_delay": {
+          "value": "10:50"
+        },
+        "timeout": {
+          "value": "10:30"
+        }
+      },
+      "outputs": {},
+      "comment": "填写天猫登录账号。"
+    },
+    {
+      "id": "804bd737-7b61-4b8a-98af-d53a4ca6410d",
+      "name": "web.element.input",
+      "isEnabled": true,
+      "inputs": {
+        "browser": {
+          "value": "11:天猫页面",
+          "display": "天猫页面"
+        },
+        "element": {
+          "value": "10:登录密码",
+          "display": "登录密码"
+        },
+        "text": {
+          "value": "10:password_example"
+        },
+        "simulate": {
+          "value": "13:True"
+        },
+        "move_mouse": {
+          "value": "13:False"
+        },
+        "click_before_input": {
+          "value": "13:True"
+        },
+        "clear_before_input": {
+          "value": "13:True"
+        },
+        "input_type": {
+          "value": "10:automatic",
+          "display": "自动化接口输入"
+        },
+        "clipboard_input": {
+          "value": "13:False"
+        },
+        "force_ime_ENG": {
+          "value": "13:False"
+        },
+        "send_key_delay": {
+          "value": "10:50"
+        },
+        "timeout": {
+          "value": "10:30"
+        }
+      },
+      "outputs": {},
+      "comment": "填写天猫登录密码。"
+    },
+    {
+      "id": "3889f6b6-fd01-4b36-acda-c20c674b74b2",
+      "name": "web.element.click",
+      "isEnabled": true,
+      "inputs": {
+        "browser": {
+          "value": "11:天猫页面",
+          "display": "天猫页面"
+        },
+        "element": {
+          "value": "10:登录",
+          "display": "登录"
+        },
+        "simulate": {
+          "value": "13:True"
+        },
+        "move_mouse": {
+          "value": "13:False"
+        },
+        "clicks": {
+          "value": "10:click",
+          "display": "单击"
+        },
+        "button": {
+          "value": "10:left",
+          "display": "鼠标左键"
+        },
+        "keys": {
+          "value": "10:null",
+          "display": "无"
+        },
+        "delay_after": {
+          "value": "10:1"
+        },
+        "anchor_type": {
+          "value": "10:center",
+          "display": "中心点"
+        },
+        "sudoku_part": {
+          "value": "10:MiddleCenter"
+        },
+        "offset_x": {
+          "value": "10:0"
+        },
+        "offset_y": {
+          "value": "10:0"
+        },
+        "timeout": {
+          "value": "10:30"
+        }
+      },
+      "outputs": {},
+      "comment": "提交账号密码登录。"
+    },
+    {
+      "id": "ef3f01d7-69e9-43ef-b7be-535acd84c279",
+      "name": "web.element.wait",
+      "isEnabled": true,
+      "inputs": {
+        "browser": {
+          "value": "11:天猫页面",
+          "display": "天猫页面"
+        },
+        "element": {
+          "value": "10:进入商家",
+          "display": "进入商家"
+        },
+        "state": {
+          "value": "10:appear",
+          "display": "等待元素出现"
+        },
+        "iswait": {
+          "value": "13:True"
+        },
+        "timeout": {
+          "value": "10:180"
+        }
+      },
+      "outputs": {
+        "wait_result": {
+          "name": "等待进入商家结果",
+          "variableLabel": "等待登录成功后的“进入商家”按钮。",
+          "isEnable": true
+        }
+      },
+      "comment": "等待登录成功后的“进入商家”按钮。"
+    },
+    {
+      "id": "8cecf5ac-a7eb-4597-b89a-fb8021fd0da2",
+      "name": "web.element.click",
+      "isEnabled": true,
+      "inputs": {
+        "browser": {
+          "value": "11:天猫页面",
+          "display": "天猫页面"
+        },
+        "element": {
+          "value": "10:进入商家",
+          "display": "进入商家"
+        },
+        "simulate": {
+          "value": "13:True"
+        },
+        "move_mouse": {
+          "value": "13:False"
+        },
+        "clicks": {
+          "value": "10:click",
+          "display": "单击"
+        },
+        "button": {
+          "value": "10:left",
+          "display": "鼠标左键"
+        },
+        "keys": {
+          "value": "10:null",
+          "display": "无"
+        },
+        "delay_after": {
+          "value": "10:1"
+        },
+        "anchor_type": {
+          "value": "10:center",
+          "display": "中心点"
+        },
+        "sudoku_part": {
+          "value": "10:MiddleCenter"
+        },
+        "offset_x": {
+          "value": "10:0"
+        },
+        "offset_y": {
+          "value": "10:0"
+        },
+        "timeout": {
+          "value": "10:30"
+        }
+      },
+      "outputs": {},
+      "comment": "进入商家后台。"
+    },
+    {
+      "id": "6817e96e-3238-4ba3-b496-5da07e0d2b4f",
+      "name": "web.element.wait",
+      "isEnabled": true,
+      "inputs": {
+        "browser": {
+          "value": "11:天猫页面",
+          "display": "天猫页面"
+        },
+        "element": {
+          "value": "10:关闭登录弹窗",
+          "display": "关闭登录弹窗"
+        },
+        "state": {
+          "value": "10:appear",
+          "display": "等待元素出现"
+        },
+        "iswait": {
+          "value": "13:False"
+        },
+        "timeout": {
+          "value": "10:10"
+        }
+      },
+      "outputs": {
+        "wait_result": {
+          "name": "存在关闭弹窗",
+          "variableLabel": "登录后有关闭图标时关闭弹窗；不存在则继续。",
+          "isEnable": true
+        }
+      },
+      "comment": "登录后有关闭图标时关闭弹窗；不存在则继续。"
+    },
+    {
+      "id": "bf7bae58-8447-4994-ad94-9c7377750f37",
+      "name": "workflow.if",
+      "isEnabled": true,
+      "inputs": {
+        "operand1": {
+          "value": "11:存在关闭弹窗",
+          "display": "存在关闭弹窗"
+        },
+        "operator": {
+          "value": "10:is true",
+          "display": "等于True"
+        },
+        "operand2": {
+          "value": "10:"
+        },
+        "operator_options": {
+          "value": "10:{}"
+        }
+      },
+      "outputs": {},
+      "comment": "仅在关闭图标出现时执行关闭。",
+      "foldState": "UnFold"
+    },
+    {
+      "id": "0395793b-4e52-4402-9b53-e0c11ebad5e3",
+      "name": "web.element.click",
+      "isEnabled": true,
+      "inputs": {
+        "browser": {
+          "value": "11:天猫页面",
+          "display": "天猫页面"
+        },
+        "element": {
+          "value": "10:关闭登录弹窗",
+          "display": "关闭登录弹窗"
+        },
+        "simulate": {
+          "value": "13:True"
+        },
+        "move_mouse": {
+          "value": "13:False"
+        },
+        "clicks": {
+          "value": "10:click",
+          "display": "单击"
+        },
+        "button": {
+          "value": "10:left",
+          "display": "鼠标左键"
+        },
+        "keys": {
+          "value": "10:null",
+          "display": "无"
+        },
+        "delay_after": {
+          "value": "10:1"
+        },
+        "anchor_type": {
+          "value": "10:center",
+          "display": "中心点"
+        },
+        "sudoku_part": {
+          "value": "10:MiddleCenter"
+        },
+        "offset_x": {
+          "value": "10:0"
+        },
+        "offset_y": {
+          "value": "10:0"
+        },
+        "timeout": {
+          "value": "10:30"
+        }
+      },
+      "outputs": {},
+      "comment": "关闭登录后的提示弹窗。"
+    },
+    {
+      "id": "df34a6bd-956a-47b0-b8d0-67d49ce7c553",
+      "name": "workflow.endif",
+      "isEnabled": true,
+      "inputs": {},
+      "outputs": {}
+    },
+    {
+      "id": "4ede3e00-6e89-490a-b60b-b16e1b3eb293",
+      "name": "workflow.break",
+      "isEnabled": true,
+      "inputs": {},
+      "outputs": {},
+      "comment": "登录流程已完成，退出页面加载轮询。"
+    },
+    {
+      "id": "b4c25458-0de0-4ca1-80af-5bf79fe798b9",
+      "name": "workflow.endif",
+      "isEnabled": true,
+      "inputs": {},
+      "outputs": {}
+    },
+    {
+      "id": "d0dcf5fb-7d53-4337-8ea8-6acd126d0b99",
+      "name": "web.element.wait",
+      "isEnabled": true,
+      "inputs": {
+        "browser": {
+          "value": "11:天猫页面",
+          "display": "天猫页面"
+        },
+        "element": {
+          "value": "10:明细查询",
+          "display": "明细查询"
+        },
+        "state": {
+          "value": "10:appear",
+          "display": "等待元素出现"
+        },
+        "iswait": {
+          "value": "13:False"
+        },
+        "timeout": {
+          "value": "10:1"
+        }
+      },
+      "outputs": {
+        "wait_result": {
+          "name": "已进入明细查询",
+          "variableLabel": "未出现登录框时检查是否已直接进入业务页面。",
+          "isEnable": true
+        }
+      },
+      "comment": "未出现登录框时检查是否已直接进入业务页面。"
+    },
+    {
+      "id": "cdf78c0e-cdaa-4df3-884a-edcc217d5359",
+      "name": "workflow.if",
+      "isEnabled": true,
+      "inputs": {
+        "operand1": {
+          "value": "11:已进入明细查询",
+          "display": "已进入明细查询"
+        },
+        "operator": {
+          "value": "10:is true",
+          "display": "等于True"
+        },
+        "operand2": {
+          "value": "10:"
+        },
+        "operator_options": {
+          "value": "10:{}"
+        }
+      },
+      "outputs": {},
+      "comment": "已登录且业务页面加载完成时直接退出轮询。",
+      "foldState": "UnFold"
+    },
+    {
+      "id": "e43444be-59ac-4682-a575-bced43f7458a",
+      "name": "workflow.break",
+      "isEnabled": true,
+      "inputs": {},
+      "outputs": {},
+      "comment": "已找到明细查询，退出页面加载轮询。"
+    },
+    {
+      "id": "353dc3ce-42b4-4507-8c5a-3cb79d171ad2",
+      "name": "workflow.endif",
+      "isEnabled": true,
+      "inputs": {},
+      "outputs": {}
+    },
+    {
+      "id": "64418239-369b-4cd7-a35e-6b7007aefd77",
+      "name": "programing.sleep",
+      "isEnabled": true,
+      "inputs": {
+        "random_number": {
+          "value": "13:False"
+        },
+        "seconds": {
+          "value": "10:10"
+        },
+        "start_number": {
+          "value": "10:1"
+        },
+        "stop_number": {
+          "value": "10:5"
+        }
+      },
+      "outputs": {},
+      "comment": "登录页和明细查询都未出现，等待十秒后重新判断。"
+    },
+    {
+      "id": "a8094b7e-93f8-4799-a589-1fc552ada308",
+      "name": "workflow.endloop",
+      "isEnabled": true,
+      "inputs": {},
+      "outputs": {}
+    },
+    {
+      "id": "07d9c38d-a45d-45b8-a57a-e1e035716d58",
+      "name": "web.element.wait",
+      "isEnabled": true,
+      "inputs": {
+        "browser": {
+          "value": "11:天猫页面",
+          "display": "天猫页面"
+        },
+        "element": {
+          "value": "10:明细查询",
+          "display": "明细查询"
+        },
+        "state": {
+          "value": "10:appear",
+          "display": "等待元素出现"
+        },
+        "iswait": {
+          "value": "13:True"
+        },
+        "timeout": {
+          "value": "10:90"
+        }
+      },
+      "outputs": {
+        "wait_result": {
+          "name": "等待明细查询结果",
+          "variableLabel": "等待天猫页面加载“明细查询”。",
+          "isEnable": true
+        }
+      },
+      "comment": "等待天猫页面加载“明细查询”。"
+    },
+    {
+      "id": "63719055-0c50-432e-a29a-214c4006b00b",
+      "name": "web.element.click",
+      "isEnabled": true,
+      "inputs": {
+        "browser": {
+          "value": "11:天猫页面",
+          "display": "天猫页面"
+        },
+        "element": {
+          "value": "10:明细查询",
+          "display": "明细查询"
+        },
+        "simulate": {
+          "value": "13:True"
+        },
+        "move_mouse": {
+          "value": "13:False"
+        },
+        "clicks": {
+          "value": "10:click",
+          "display": "单击"
+        },
+        "button": {
+          "value": "10:left",
+          "display": "鼠标左键"
+        },
+        "keys": {
+          "value": "10:null",
+          "display": "无"
+        },
+        "delay_after": {
+          "value": "10:1"
+        },
+        "anchor_type": {
+          "value": "10:center",
+          "display": "中心点"
+        },
+        "sudoku_part": {
+          "value": "10:MiddleCenter"
+        },
+        "offset_x": {
+          "value": "10:0"
+        },
+        "offset_y": {
+          "value": "10:0"
+        },
+        "timeout": {
+          "value": "10:30"
+        }
+      },
+      "outputs": {},
+      "comment": "进入商品分析的明细查询页。"
+    },
+    {
+      "id": "8fb16527-5409-4ae4-badb-bcd8c8bb510e",
+      "name": "web.element.wait",
+      "isEnabled": true,
+      "inputs": {
+        "browser": {
+          "value": "11:天猫页面",
+          "display": "天猫页面"
+        },
+        "element": {
+          "value": "10:品仓明细",
+          "display": "品仓明细"
+        },
+        "state": {
+          "value": "10:appear",
+          "display": "等待元素出现"
+        },
+        "iswait": {
+          "value": "13:True"
+        },
+        "timeout": {
+          "value": "10:90"
+        }
+      },
+      "outputs": {
+        "wait_result": {
+          "name": "等待品仓明细结果",
+          "variableLabel": "等待“品仓明细”标签。",
+          "isEnable": true
+        }
+      },
+      "comment": "等待“品仓明细”标签。"
+    },
+    {
+      "id": "9ba31bd2-6c1b-4da7-9b78-6fd8151398c7",
+      "name": "web.element.click",
+      "isEnabled": true,
+      "inputs": {
+        "browser": {
+          "value": "11:天猫页面",
+          "display": "天猫页面"
+        },
+        "element": {
+          "value": "10:品仓明细",
+          "display": "品仓明细"
+        },
+        "simulate": {
+          "value": "13:True"
+        },
+        "move_mouse": {
+          "value": "13:False"
+        },
+        "clicks": {
+          "value": "10:click",
+          "display": "单击"
+        },
+        "button": {
+          "value": "10:left",
+          "display": "鼠标左键"
+        },
+        "keys": {
+          "value": "10:null",
+          "display": "无"
+        },
+        "delay_after": {
+          "value": "10:1"
+        },
+        "anchor_type": {
+          "value": "10:center",
+          "display": "中心点"
+        },
+        "sudoku_part": {
+          "value": "10:MiddleCenter"
+        },
+        "offset_x": {
+          "value": "10:0"
+        },
+        "offset_y": {
+          "value": "10:0"
+        },
+        "timeout": {
+          "value": "10:30"
+        }
+      },
+      "outputs": {},
+      "comment": "切换到品仓明细。"
+    },
+    {
+      "id": "ac4c2426-2f4f-4285-92a9-3eaf7b71a08a",
+      "name": "web.element.wait",
+      "isEnabled": true,
+      "inputs": {
+        "browser": {
+          "value": "11:天猫页面",
+          "display": "天猫页面"
+        },
+        "element": {
+          "value": "10:下载工具栏",
+          "display": "下载工具栏"
+        },
+        "state": {
+          "value": "10:appear",
+          "display": "等待元素出现"
+        },
+        "iswait": {
+          "value": "13:True"
+        },
+        "timeout": {
+          "value": "10:90"
+        }
+      },
+      "outputs": {
+        "wait_result": {
+          "name": "等待下载工具栏结果",
+          "variableLabel": "等待可用的下载工具栏。",
+          "isEnable": true
+        }
+      },
+      "comment": "等待可用的下载工具栏。"
+    },
+    {
+      "id": "0deced80-44cd-4b30-9dc1-0b944f7cdb54",
+      "name": "web.element.click",
+      "isEnabled": true,
+      "inputs": {
+        "browser": {
+          "value": "11:天猫页面",
+          "display": "天猫页面"
+        },
+        "element": {
+          "value": "10:下载工具栏",
+          "display": "下载工具栏"
+        },
+        "simulate": {
+          "value": "13:True"
+        },
+        "move_mouse": {
+          "value": "13:False"
+        },
+        "clicks": {
+          "value": "10:click",
+          "display": "单击"
+        },
+        "button": {
+          "value": "10:left",
+          "display": "鼠标左键"
+        },
+        "keys": {
+          "value": "10:null",
+          "display": "无"
+        },
+        "delay_after": {
+          "value": "10:1"
+        },
+        "anchor_type": {
+          "value": "10:center",
+          "display": "中心点"
+        },
+        "sudoku_part": {
+          "value": "10:MiddleCenter"
+        },
+        "offset_x": {
+          "value": "10:0"
+        },
+        "offset_y": {
+          "value": "10:0"
+        },
+        "timeout": {
+          "value": "10:30"
+        }
+      },
+      "outputs": {},
+      "comment": "只提交一次导出任务，避免生成重复报表。"
+    },
+    {
+      "id": "3e89060e-6fd5-4265-b748-b33b402b8244",
+      "name": "web.element.wait",
+      "isEnabled": true,
+      "inputs": {
+        "browser": {
+          "value": "11:天猫页面",
+          "display": "天猫页面"
+        },
+        "element": {
+          "value": "10:最新品仓明细下载",
+          "display": "最新品仓明细下载"
+        },
+        "state": {
+          "value": "10:appear",
+          "display": "等待元素出现"
+        },
+        "iswait": {
+          "value": "13:True"
+        },
+        "timeout": {
+          "value": "10:600"
+        }
+      },
+      "outputs": {
+        "wait_result": {
+          "name": "等待最新品仓明细下载结果",
+          "variableLabel": "等待通知中心最新导出任务的下载按钮，最长十分钟。",
+          "isEnable": true
+        }
+      },
+      "comment": "等待通知中心最新导出任务的下载按钮，最长十分钟。"
+    },
+    {
+      "id": "e01651f3-89ae-4353-928e-91a04d036d1f",
+      "name": "web.element.download",
+      "isEnabled": true,
+      "inputs": {
+        "browser": {
+          "value": "11:天猫页面",
+          "display": "天猫页面"
+        },
+        "scene": {
+          "value": "10:Button",
+          "display": "点击下载按钮"
+        },
+        "download_button": {
+          "value": "10:最新品仓明细下载",
+          "display": "最新品仓明细下载"
+        },
+        "download_url": {
+          "value": null
+        },
+        "file_folder": {
+          "value": "10:D:\\TeableDB\\data\\raw\\TM"
+        },
+        "use_custom_filename": {
+          "value": "13:False"
+        },
+        "file_name": {
+          "value": null
+        },
+        "save_behavior": {
+          "value": "10:auto_rename",
+          "display": "自动重命名"
+        },
+        "wait_complete": {
+          "value": "13:True"
+        },
+        "wait_complete_timeout": {
+          "value": "10:240"
+        },
+        "simulate": {
+          "value": "13:False"
+        },
+        "clipboard_input": {
+          "value": "13:False"
+        },
+        "input_type": {
+          "value": "10:automatic",
+          "display": "自动化接口输入"
+        },
+        "wait_dialog_appear_timeout": {
+          "value": "10:30"
+        },
+        "force_ime_ENG": {
+          "value": "13:False"
+        },
+        "send_key_delay": {
+          "value": "10:50"
+        },
+        "focus_timeout": {
+          "value": "10:1000"
+        }
+      },
+      "outputs": {
+        "download_file_name": {
+          "name": "下载文件路径",
+          "variableLabel": "下载文件路径",
+          "isEnable": true,
+          "type": "str"
+        }
+      },
+      "comment": "将通知中心最新任务的文件保存至 D:\\TeableDB\\data\\raw\\TM。"
+    },
+    {
+      "id": "264c2f9e-9ced-44ed-baa2-ef05ffe9f8b3",
+      "name": "programing.log",
+      "isEnabled": true,
+      "inputs": {
+        "type": {
+          "value": "10:info",
+          "display": "信息"
+        },
+        "text": {
+          "value": "10:天猫品仓明细下载完成：%下载文件路径%"
+        }
+      },
+      "outputs": {}
+    }
+  ],
+  "parameters": []
+}

@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Rust build artifacts
+target/
+
+# Excel temp lock files
+~$*
+
+# Local tool dirs (login state, dynamic data)
+.codex/
+.agents/
+chrome_profile/
+data/chrome_profiles/
+
+# Runtime data dirs (created by the system at run time)
+data/logs/
+data/reports/
+data/raw/
+data/tmp/
+
+# Logs & local config
+*.log
+.env
+env.local.bat

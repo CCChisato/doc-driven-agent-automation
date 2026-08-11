@@ -1,0 +1,6 @@
+{
+    "server_url":  "https://<平台域名>",
+    "app_url":  "https://<平台域名>",
+    "workspace_id":  "<工作区ID>",
+    "token":  "REDACTED"
+}

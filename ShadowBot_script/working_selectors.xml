@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="utf-8"?>
+<repository xmlns:x="rpa://selector/core" xmlns:regex="rpa://selector/operator/regex" xmlns:wildcard="rpa://selector/operator/wildcard" xmlns:contains="rpa://selector/operator/contains" xmlns:notContains="rpa://selector/operator/notContains" xmlns:startsWith="rpa://selector/operator/startsWith" xmlns:notStartsWith="rpa://selector/operator/notStartsWith" xmlns:endsWith="rpa://selector/operator/endsWith" xmlns:notEndsWith="rpa://selector/operator/notEndsWith" xmlns:notEquals="rpa://selector/operator/notEquals" xmlns:greaterThan="rpa://selector/operator/greaterThan" xmlns:greaterThanOrEqual="rpa://selector/operator/greaterThanOrEqual" xmlns:lessThan="rpa://selector/operator/lessThan" xmlns:lessThanOrEqual="rpa://selector/operator/lessThanOrEqual">
+  <group id="29998884-02a0-46c0-ac0c-4afc6ff8da98" name="京东商智" type="Web" processName="chrome" icon="" criteria="https://ppzh.jd.com" selectorOringin="Inspect">
+    <selector id="c87f9537-ec45-473f-88c5-f4baa8b13b02" name="下载数据" type="simple" framework="chrome" selectorOringin="Inspect" processName="chrome" productName="Google Chrome" winTitle="供应链库存-商品明细报表" version="2">
+      <web x:name="button" contains:class="download-dropdown" innerText="下载数据">
+        <optional contains:class="download-dropdown" innerText="下载数据" index-of-type="0" index="0" />
+      </web>
+      <semantic status="disabled" rectangle="[0,0,0,0]" desc="" />
+    </selector>
+    <selector id="1fac5022-4506-419c-b1e9-f29908951bdd" name="默认横版" type="simple" framework="chrome" selectorOringin="Inspect" processName="chrome" productName="Google Chrome" winTitle="供应链库存-商品明细报表" version="2">
+      <web x:name="div" contains:class="default-download-btn" innerText="默认横版">
+        <optional contains:class="default-download-btn" innerText="默认横版" index-of-type="0" index="0" />
+      </web>
+      <semantic status="disabled" rectangle="[0,0,0,0]" desc="" />
+    </selector>
+    <selector id="31867fee-044c-4b9c-92bd-d58aaf5ce52d" name="报表列表" type="simple" framework="chrome" selectorOringin="Inspect" processName="chrome" productName="Google Chrome" winTitle="我的报表" version="2">
+      <web x:name="tbody" contains:class="grace-grid-tbody">
+        <optional contains:class="grace-grid-tbody" index-of-type="0" index="0" />
+      </web>
+      <semantic status="disabled" rectangle="[0,0,0,0]" desc="" />
+    </selector>
+    <selector id="6f6fe8af-4c1c-450a-bfa4-aa887053dd11" name="第一行状态" type="simple" framework="chrome" selectorOringin="Inspect" processName="chrome" productName="Google Chrome" winTitle="我的报表" version="2">
+      <web x:name="tbody" contains:class="grace-grid-tbody">
+        <optional contains:class="grace-grid-tbody" index-of-type="0" index="0" />
+      </web>
+      <web x:name="tr" contains:class="grace-grid-row">
+        <optional contains:class="grace-grid-row" index-of-type="0" index="0" />
+      </web>
+      <web x:name="span" contains:class="tag-status">
+        <optional contains:class="tag-status" innerText="已生成" index-of-type="0" index="0" />
+      </web>
+      <semantic status="disabled" rectangle="[0,0,0,0]" desc="" />
+    </selector>
+    <selector id="4c266fba-12f0-458e-bd08-f03afe793817" name="第一行下载" type="simple" framework="chrome" selectorOringin="Inspect" processName="chrome" productName="Google Chrome" winTitle="我的报表" version="2">
+      <web x:name="tbody" contains:class="grace-grid-tbody">
+        <optional contains:class="grace-grid-tbody" index-of-type="0" index="0" />
+      </web>
+      <web x:name="tr" contains:class="grace-grid-row">
+        <optional contains:class="grace-grid-row" index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" contains:class="grid-operator-btn">
+        <optional contains:class="grid-operator-btn" index-of-type="0" index="0" />
+      </web>
+      <web x:name="span" innerText="下载">
+        <optional innerText="下载" index-of-type="0" index="0" />
+      </web>
+      <semantic status="disabled" rectangle="[0,0,0,0]" desc="" />
+    </selector>
+    <selector id="caa4ddde-f5d1-49fd-846d-3f4724fe92b2" name="下载数据_人类捕获" type="simple" framework="chrome" selectorOringin="Inspect" processName="chrome" productName="Google Chrome" winTitle="供应链库存-商品明细日报表" screenshot=".dev\screenshot\0c3ad5d4-d713-4a8d-9cfa-e768e00077ce.jpg" version="2">
+      <web x:name="div" x:selected="false">
+        <optional id="main" index-of-type="0" index="1" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="supply-chain-container" index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional id="pageWrapper" class="page-wrapper page-main-wrapper" index-of-type="1" index="1" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="main-contaienr" index-of-type="1" index="1" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="main-right-container-wrapper" index-of-type="1" index="1" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="main-right-container" index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="main-container-section" index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="page-content" index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="jmtd-card" index-of-type="1" data-event-container="true" index="1" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="jmtd-card-header" index-of-type="2" index="2" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional innerText="下载数据" class="jmtd-card-header-right" index-of-type="1" index="1" />
+      </web>
+      <web x:name="button" innerText="下载数据" contains:class="download-dropdown">
+        <optional type="button" index-of-type="0" data-component-name="Dropdown" data-event-name="open" data-event-content="true" index="0" />
+      </web>
+      <semantic status="disabled" image="https://winrobot-pub-a.oss-cn-hangzhou.aliyuncs.com/4291fdc6-ecaf-4a3f-a2d2-cb00cec6df2d/file/client/element/0ef00ed037d31f85cd61d23eb7efdd7b0c79362f778f621f09ead077aee0c8fa_semantic_False.png" rectangle="[916,526,55,40]" desc="" />
+    </selector>
+    <selector id="f0930006-3827-4bb2-9fe1-0ebac99355dd" name="默认横版_人类捕获" type="simple" framework="chrome" selectorOringin="Inspect" processName="chrome" productName="Google Chrome" winTitle="供应链库存-商品明细日报表" screenshot=".dev\screenshot\c5a763ad-c8c7-419a-a552-254e6a635489.jpg" version="2">
+      <web x:name="div" x:selected="false">
+        <optional class="jmtd-popover-portal" index-of-type="2" index="27" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="jmtd-popover jmtd-dropdown-bottom download-dropdown jmtd-dropdown-shadow jmtd-popover-bottom jmtd-popover-open jmtd-dropdown-open" index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="jmtd-dropdown-panel jmtd-dropdown-lists" index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="jmtd-dropdown-list" index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional innerText="默认横版" class="jmtd-dropdown-option jmtd-dropdown-option-expanded" index-of-type="1" data-event-name="click" data-event-content="true" index="1" />
+      </web>
+      <web x:name="div" class="jmtd-dropdown-content">
+        <optional innerText="默认横版" index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" innerText="默认横版" index-of-type="0">
+        <optional class="default-download-btn" index="0" />
+      </web>
+      <semantic status="disabled" image="https://winrobot-pub-a.oss-cn-hangzhou.aliyuncs.com/4291fdc6-ecaf-4a3f-a2d2-cb00cec6df2d/file/client/element/d8f45723e956c2042b5cc15585cd18940661f9c4979628078f4479be5def16e7_semantic_False.png" rectangle="[907,616,63,45]" desc="" />
+    </selector>
+    <selector id="bac3c301-ac57-48f5-970d-e7be4c949b2c" name="报表列表_人类捕获_块元素" type="simple" framework="chrome" selectorOringin="Inspect" processName="chrome" productName="Google Chrome" winTitle="我的报表" screenshot=".dev\screenshot\9f4608d9-ce26-4327-8429-bada736436d5.jpg" version="2">
+      <web x:name="div" x:selected="false">
+        <optional id="react-content" class="react-content" index-of-type="0" index="1" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="myReport" index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional id="pageWrapper" class="page-wrapper page-main-wrapper" index-of-type="2" index="2" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="main-contaienr" index-of-type="1" index="1" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="main-right-container-wrapper" index-of-type="1" index="1" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="main-right-container" index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="main-container-section" index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="report-container" index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="content" index-of-type="2" index="2" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="grace-grid-wrapper" index-of-type="1" index="2" />
+      </web>
+      <web x:name="span" x:selected="false">
+        <optional index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" contains:class="grace-grid defaultUIStyle">
+        <optional index-of-type="0" index="0" />
+      </web>
+      <semantic status="disabled" image="https://winrobot-pub-a.oss-cn-hangzhou.aliyuncs.com/4291fdc6-ecaf-4a3f-a2d2-cb00cec6df2d/file/client/element/b4f1e21496234694252ca1ad94d31d75f8550571145fdf296f25196233af261d_semantic_False.png" rectangle="[114,353,865,681]" desc="" />
+    </selector>
+    <selector id="71aec886-9c7b-42b7-b836-b8689c6f0c0b" name="报表状态" type="simple" framework="chrome" selectorOringin="Inspect" processName="chrome" productName="Google Chrome" winTitle="我的报表" screenshot=".dev\screenshot\7fe34b27-b85a-4c5a-9017-c6c8033397c6.jpg" version="2">
+      <web x:name="div" x:selected="false">
+        <optional id="react-content" class="react-content" index-of-type="0" index="1" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="myReport" index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional id="pageWrapper" class="page-wrapper page-main-wrapper" index-of-type="2" index="2" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="main-contaienr" index-of-type="1" index="1" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="main-right-container-wrapper" index-of-type="1" index="1" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="main-right-container" index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="main-container-section" index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="report-container" index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="content" index-of-type="2" index="2" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="grace-grid-wrapper" index-of-type="1" index="2" />
+      </web>
+      <web x:name="span" x:selected="false">
+        <optional index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="grace-grid defaultUIStyle grace-grid-scroll-position-left" index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="grace-grid-content" index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="grace-grid-body" index-of-type="0" index="0" />
+      </web>
+      <web x:name="table">
+        <optional index-of-type="0" index="0" />
+      </web>
+      <web x:name="tbody" x:selected="false">
+        <optional class="grace-grid-tbody" index-of-type="0" index="2" />
+      </web>
+      <web x:name="tr" index-of-type="0">
+        <optional class="grace-grid-row grace-grid-row-level-0" prefixcls="grace-grid" index="0" />
+      </web>
+      <web x:name="td" innerText="已生成">
+        <optional class="textCenter" index-of-type="3" index="3" />
+      </web>
+      <semantic status="disabled" image="https://winrobot-pub-a.oss-cn-hangzhou.aliyuncs.com/4291fdc6-ecaf-4a3f-a2d2-cb00cec6df2d/file/client/element/e6f0e9e9b96a69802bf56eeb31de884d01cdf57d2275c3aa7e3256b87c3823ac_semantic_False.png" rectangle="[730,398,93,90]" desc="" />
+    </selector>
+    <selector id="0aee9c99-318f-4253-a080-45efff3028a1" name="下载" type="simple" framework="chrome" selectorOringin="Inspect" processName="chrome" productName="Google Chrome" winTitle="我的报表" screenshot=".dev\screenshot\d7bb347c-5838-4d9e-9cad-c336d9e39038.jpg" version="2">
+      <web x:name="div" x:selected="false">
+        <optional id="react-content" class="react-content" index-of-type="0" index="1" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="myReport" index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional id="pageWrapper" class="page-wrapper page-main-wrapper" index-of-type="2" index="2" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="main-contaienr" index-of-type="1" index="1" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="main-right-container-wrapper" index-of-type="1" index="1" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="main-right-container" index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="main-container-section" index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="report-container" index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="content" index-of-type="2" index="2" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="grace-grid-wrapper" index-of-type="1" index="2" />
+      </web>
+      <web x:name="span" x:selected="false">
+        <optional index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="grace-grid defaultUIStyle grace-grid-scroll-position-left" index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="grace-grid-content" index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="grace-grid-body" index-of-type="0" index="0" />
+      </web>
+      <web x:name="table">
+        <optional index-of-type="0" index="0" />
+      </web>
+      <web x:name="tbody" x:selected="false">
+        <optional class="grace-grid-tbody" index-of-type="0" index="2" />
+      </web>
+      <web x:name="tr" index-of-type="0">
+        <optional class="grace-grid-row grace-grid-row-level-0" prefixcls="grace-grid" index="0" />
+      </web>
+      <web x:name="td">
+        <optional class="textCenter" index-of-type="4" index="4" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="grid-operator-btn" index-of-type="0" index="0" />
+      </web>
+      <web x:name="span" innerText="下载">
+        <optional index-of-type="0" index="0" />
+      </web>
+      <semantic status="disabled" image="https://winrobot-pub-a.oss-cn-hangzhou.aliyuncs.com/4291fdc6-ecaf-4a3f-a2d2-cb00cec6df2d/file/client/element/a1315f052ce9c730a78a44bc1f4a54ba940ebc3b71ffb96d9da2beecab764b21_semantic_False.png" rectangle="[863,435,19,17]" desc="" />
+    </selector>
+  </group>
+<selector id="4ec98174-5c13-42f2-8d4a-09f9a72a4c6a" name="生成中标签" type="simple" framework="chrome" selectorOringin="Inspect" processName="chrome" productName="Google Chrome" winTitle="我的报表" screenshot=".dev\screenshot\7fe34b27-b85a-4c5a-9017-c6c8033397c6.jpg" version="2">
+      <web x:name="div" x:selected="false">
+        <optional id="react-content" class="react-content" index-of-type="0" index="1" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="myReport" index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional id="pageWrapper" class="page-wrapper page-main-wrapper" index-of-type="2" index="2" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="main-contaienr" index-of-type="1" index="1" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="main-right-container-wrapper" index-of-type="1" index="1" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="main-right-container" index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="main-container-section" index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="report-container" index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="content" index-of-type="2" index="2" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="grace-grid-wrapper" index-of-type="1" index="2" />
+      </web>
+      <web x:name="span" x:selected="false">
+        <optional index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="grace-grid defaultUIStyle grace-grid-scroll-position-left" index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="grace-grid-content" index-of-type="0" index="0" />
+      </web>
+      <web x:name="div" x:selected="false">
+        <optional class="grace-grid-body" index-of-type="0" index="0" />
+      </web>
+      <web x:name="table">
+        <optional index-of-type="0" index="0" />
+      </web>
+      <web x:name="tbody" x:selected="false">
+        <optional class="grace-grid-tbody" index-of-type="0" index="2" />
+      </web>
+      <web x:name="tr" index-of-type="0">
+        <optional class="grace-grid-row grace-grid-row-level-0" prefixcls="grace-grid" index="0" />
+      </web>
+      <web x:name="td" innerText="生成中">
+        <optional class="textCenter" index-of-type="3" index="3" />
+      </web>
+      <semantic status="disabled" image="https://winrobot-pub-a.oss-cn-hangzhou.aliyuncs.com/4291fdc6-ecaf-4a3f-a2d2-cb00cec6df2d/file/client/element/e6f0e9e9b96a69802bf56eeb31de884d01cdf57d2275c3aa7e3256b87c3823ac_semantic_False.png" rectangle="[730,398,93,90]" desc="" />
+    </selector>
+</repository>

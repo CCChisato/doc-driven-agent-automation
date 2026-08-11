@@ -1,0 +1,4 @@
+interface:
+  display_name: "文档驱动 AI 自动化范式（Doc-Driven Agent Automation）"
+  short_description: "CodeBase 级 Skill：Flask 胶水层 + Axum 控制面 + 文档同步的高速迭代参考"
+  default_prompt: "Use $skill-name to understand and replicate this doc-driven, agent-native automation paradigm (Flask glue layer + Rust/Axum MCP control plane + doc-sync) for a new scheduled pipeline."

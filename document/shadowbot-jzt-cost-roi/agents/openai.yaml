@@ -1,0 +1,4 @@
+interface:
+  display_name: "影刀京准通采集"
+  short_description: "维护京准通 cost 与 ROI 的影刀采集工作流。"
+  default_prompt: "检查京准通 cost 与 ROI 影刀工作流的 JSON 产物。"
